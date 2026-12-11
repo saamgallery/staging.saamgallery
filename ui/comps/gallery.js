@@ -1,11 +1,28 @@
 /* ---- gallery — the home view: hero, sample works, every artist ---- */
 
+/* The hero quotes take turns: each page load shows the next one. The
+   pick is made once per load, so re-renders don't change it. */
+var HERO_QUOTES = [
+    { text: "I can do things you cannot, you can do things I cannot; together we can do great things.",
+      by: "Mother Teresa" },
+    { text: "A society grows great when old men plant trees whose shade they know they shall never sit in.",
+      by: "Greek proverb" },
+];
+var heroQuote = (function () {
+    var i = 0;
+    try {
+        var last = localStorage.getItem("hero_quote");
+        i = last === null ? 0 : (Number(last) + 1) % HERO_QUOTES.length || 0;
+        localStorage.setItem("hero_quote", String(i));
+    } catch (e) { /* storage blocked: always the first */ }
+    return HERO_QUOTES[i];
+})();
+
 function galleryHero() {
     return '<section class="hero">' +
                '<p class="eyebrow">Cape Town &middot; est. 2019</p>' +
                '<h1 class="hero__title">A Curated Virtual Gallery</h1>' +
-               '<p class="hero__lede">&ldquo;I can do things you cannot, you can do things I cannot; ' +
-               'together we can do great things.&rdquo; &mdash; Mother Teresa</p>' +
+               '<p class="hero__lede">&ldquo;' + esc(heroQuote.text) + '&rdquo; &mdash; ' + esc(heroQuote.by) + '</p>' +
            '</section>';
 }
 
