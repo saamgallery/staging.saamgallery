@@ -12,9 +12,10 @@
 import { Image } from "https://deno.land/x/imagescript@1.3.0/mod.ts";
 import { admin, cors, json } from "../_shared/common.ts";
 import { BUCKET, ownWork, resolveArtist, WORK_COLS } from "../_shared/artist.ts";
+import { shrinkBitmap } from "../_shared/shrink.ts";
 
 const WIDTH = 300;              // px: every stored image is this wide (see the terms)
-const QUALITY = 82;             // JPEG
+const QUALITY = 90;             // JPEG: high, so fine lines keep clean edges
 const MAX_UPLOAD = 12 * 1024 * 1024;
 
 function int(v: FormDataEntryValue | null): number | null {
@@ -53,7 +54,12 @@ Deno.serve(async (req) => {
     }
     if (image.width <= WIDTH) return json(req, 422, { error: "small" });
 
-    image = image.resize(WIDTH, Math.round(image.height * WIDTH / image.width));
+    // Area-average, not imagescript's resize(): its default is
+    // nearest-neighbour, which shreds fine lines at this scale.
+    const height = Math.max(1, Math.round(image.height * WIDTH / image.width));
+    const small = new Image(WIDTH, height);
+    small.bitmap.set(shrinkBitmap(image.bitmap, image.width, image.height, WIDTH, height));
+    image = small;
     const jpeg = await image.encodeJPEG(QUALITY);
 
     path = `${env}/${work.id}/${crypto.randomUUID()}.jpg`;

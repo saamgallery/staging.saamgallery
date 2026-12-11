@@ -208,7 +208,10 @@ function shrinkImage(file, maxWidth, quality) {
         var canvas = document.createElement("canvas");
         canvas.width = Math.round(bitmap.width * scale);
         canvas.height = Math.round(bitmap.height * scale);
-        canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        var ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";   // the default "low" drops fine lines
+        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
         return new Promise(function (resolve, reject) {
             canvas.toBlob(function (blob) {
                 if (blob) resolve(blob); else reject(new Error("encode"));
