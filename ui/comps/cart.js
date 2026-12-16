@@ -192,10 +192,16 @@ function cartBody(state) {
 
 /* What happens after payment, by the deliveries chosen. */
 function deliveryNote() {
-    var methods = cartArtists().map(function (a) { return deliveryFor(a).method; });
-    var courier = methods.indexOf("courier") >= 0, pickup = methods.indexOf("pickup") >= 0;
+    var artists = cartArtists();
+    var courier = artists.some(function (a) { return deliveryFor(a).method === "courier"; });
+    var cities = [];
+    artists.forEach(function (a) {
+        if (deliveryFor(a).method === "pickup" && a.based && cities.indexOf(a.based) < 0) cities.push(a.based);
+    });
+    var pickup = artists.some(function (a) { return deliveryFor(a).method === "pickup"; });
     return (courier ? 'Couriered works are sent insured, and the artist emails you the tracking details. ' : '') +
-           (pickup ? 'For a work you collect, the artist emails you to arrange a time and place. ' : '');
+           (pickup ? 'For a work you collect' + (cities.length ? ' in ' + esc(cities.join(" or ")) : '') +
+                     ', the artist emails you to arrange a time and place. ' : '');
 }
 
 /* The confirmation, by how the order ended (cart.result). */

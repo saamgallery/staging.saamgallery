@@ -150,7 +150,7 @@ works. Production's catalogue started as a copy of staging's, with new ids.
 | `env` | smallint | DB only: `0` staging, `1` production |
 | `name` | text | e.g. "Thandi Mokoena" |
 | `medium` | text | the artist's medium, e.g. "Oil on linen" |
-| `based` | text | city |
+| `based` | text | city; also where buyers collect a self-pickup order ("Self pickup in Cape Town") |
 | `instagram` | text | handle, stored with the leading `@` |
 | `short` | text | one line, shown on the home row |
 | `bio` | text | paragraph, shown on the artist page |
@@ -338,9 +338,10 @@ medium, city, the home-page line, the bio, and their delivery options), full cre
   *The original has been sold*. *Selling prints* asks for a print's price and
   how many are left. Unticking either hides its fields. A work may sell both, one
   or neither ("Not for sale"). Every price is at least R200.
-- **Delivery.** *Courier delivery* and *Self pickup*, each with a price in
+- **Delivery.** *Courier delivery* and *Self pickup in &lt;city&gt;*, each with a price in
   rands (0 is free). Ticking both lets the buyer choose; at least one must
   stay ticked. The price is charged once per order and paid to the artist in full.
+  The pickup city is the artist's *Based in*; the label follows it as it is typed.
 - **Payouts.** Account holder, bank, account number and account type. Once
   saved it is shown masked, and *Change bank details* replaces it.
 

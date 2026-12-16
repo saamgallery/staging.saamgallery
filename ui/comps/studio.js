@@ -62,7 +62,7 @@ function studioDetails(a, saved) {
                '</div>' +
                '<div class="form__pair">' +
                    studioField("Medium", "medium", a.medium, "required") +
-                   studioField("Based in", "based", a.based, "required") +
+                   studioField("Based in (city)", "based", a.based, 'required oninput="showPickupCity(this.value)"') +
                '</div>' +
                studioArea("One line, for the home page", "short", a.short, 2) +
                studioArea("Biography", "bio", a.bio, 5) +
@@ -104,10 +104,21 @@ function studioDelivery(a) {
                'paid to you in full, with no commission. Enter 0 to include it in your prices.</p>' +
                option("courier", "Courier delivery", "Courier price (rands)",
                    "You pack and send the work, insured, within 7 working days, and email the buyer the tracking details.") +
-               option("pickup", "Self pickup", "Pickup price (rands)",
-                   "The buyer collects from you" + (a.based ? " in " + esc(a.based) : "") +
-                   ". You email them within 2 working days to arrange a time and place.") +
+               option("pickup", 'Self pickup in <span class="studio__pickup-city">' + pickupCity(a.based) + '</span>',
+                   "Pickup price (rands)",
+                   "Buyers see that they collect from you in the city under Based in, above. " +
+                   "You email them within 2 working days to arrange a time and place.") +
            '</div>';
+}
+
+/* Self pickup happens where the artist is based. */
+function pickupCity(based) { return based ? esc(based) : "your city"; }
+
+/* The pickup label follows Based in as it is typed (the template only
+   sees the saved value). */
+function showPickupCity(value) {
+    var el = document.querySelector(".studio__pickup-city");
+    if (el) el.textContent = value.trim() || "your city";
 }
 
 /* The most a delivery option may cost, in rands (the `studio` function

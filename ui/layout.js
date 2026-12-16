@@ -291,7 +291,7 @@ function deliveryOptions(a) {
 
 function deliveryLabel(method, a) {
     return method === "pickup"
-        ? "Collect from the artist" + (a && a.based ? " in " + esc(a.based) : "")
+        ? (a && a.based ? "Self pickup in " + esc(a.based) : "Self pickup from the artist")
         : "Courier to your address";
 }
 
