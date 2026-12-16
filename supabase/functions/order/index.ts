@@ -51,8 +51,13 @@ function orderLines(body: Record<string, unknown>): Line[] | null {
   return lines.length >= 1 && lines.length <= 20 ? lines : null;
 }
 
-type Artist = { id: number; name: string; courier: boolean; courier_price: number; pickup: boolean; pickup_price: number };
-type Delivery = { artist_id: number; method: "courier" | "pickup"; price: number };
+type Artist = {
+  id: number; name: string; based: string;
+  courier: boolean; courier_price: number; pickup: boolean; pickup_price: number;
+};
+// `city`, for a pickup only: where the buyer collects — the artist's
+// Based in at order time.
+type Delivery = { artist_id: number; method: "courier" | "pickup"; price: number; city?: string };
 
 // The delivery for each artist on the order, or null when the buyer chose
 // an option the artist doesn't offer.
@@ -62,7 +67,7 @@ function deliveries(artists: Artist[], chosen: unknown): Delivery[] | null {
   for (const a of artists) {
     const method = want[String(a.id)] ?? (a.courier ? "courier" : "pickup");
     if (method === "courier" && a.courier) out.push({ artist_id: a.id, method, price: a.courier_price });
-    else if (method === "pickup" && a.pickup) out.push({ artist_id: a.id, method, price: a.pickup_price });
+    else if (method === "pickup" && a.pickup) out.push({ artist_id: a.id, method, price: a.pickup_price, city: a.based ?? "" });
     else return null;
   }
   return out;
@@ -156,7 +161,7 @@ Deno.serve(async (req) => {
 
   const artistIds = [...new Set(works!.map((w) => w.artist_id as number))];
   const { data: artists, error: artistsError } = await db.from("artists")
-    .select("id, name, courier, courier_price, pickup, pickup_price").in("id", artistIds).eq("env", env);
+    .select("id, name, based, courier, courier_price, pickup, pickup_price").in("id", artistIds).eq("env", env);
   if (artistsError || artists!.length !== artistIds.length) return json(req, 500, { error: "store" });
   const delivery = deliveries(artists as Artist[], body.delivery);
   if (!delivery) return json(req, 400, { error: "delivery" });

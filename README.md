@@ -266,7 +266,7 @@ One row each time an artist saves payout details; the gallery is also emailed
 | `session_id` | bigint | → `sessions.id`, cascade |
 | `name`, `email`, `address`, `city`, `country` | text | from checkout; the address fields are `''` when every artist on the order is collected from |
 | `total` | integer | rands, summed by the function from the works' prices plus `delivery_total` — what Paystack charges |
-| `delivery` | jsonb | `[{ artist_id, method, price }]`, one per artist on the order: `courier` or `pickup`, and its price (rands) at order time |
+| `delivery` | jsonb | `[{ artist_id, method, price, city? }]`, one per artist on the order: `courier` or `pickup`, its price (rands), and for a pickup the `city` the buyer collects in (the artist's `based`), all at order time |
 | `delivery_total` | integer | rands, the sum of `delivery` prices |
 | `status` | text | `pending` (sent to Paystack), `paid`, `oversold` (paid, but a work sold first — refund it), `mismatch` (Paystack's amount or currency differed — check it), or `invoiced` (placed before payments) |
 | `reference` | text, unique | the Paystack transaction reference, `saam-<env>-<uuid>`; null on `invoiced` orders |

@@ -8,8 +8,8 @@
 --  The four columns are public: checkout shows them.
 --
 --  orders: the buyer chooses one option per artist on the order.
---  `delivery` is [{ artist_id, method, price }], snapshot at order
---  time, and `delivery_total` their sum. `total` now includes it.
+--  `delivery` is [{ artist_id, method, price, city? }] (city: a
+--  pickup's, the artist's `based`), snapshot at order time, and `delivery_total` their sum. `total` now includes it.
 --  An order that is only collected has no shipping address ('').
 -- ============================================================
 
