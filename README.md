@@ -268,7 +268,7 @@ One row each time an artist saves payout details; the gallery is also emailed
 | `total` | integer | rands, summed by the function from the works' prices plus `delivery_total` — what Paystack charges |
 | `delivery` | jsonb | `[{ artist_id, method, price, city? }]`, one per artist on the order: `courier` or `pickup`, its price (rands), and for a pickup the `city` the buyer collects in (the artist's `based`), all at order time |
 | `delivery_total` | integer | rands, the sum of `delivery` prices |
-| `artists_notified_at` | timestamptz, nullable | when the artists were emailed their part of the paid order (see below); set once |
+| `artists_notified_at` | timestamptz, nullable | when the sale emails — each artist's part, and the buyer's confirmation — were sent (see below); set once |
 | `status` | text | `pending` (sent to Paystack), `paid`, `oversold` (paid, but a work sold first — refund it), `mismatch` (Paystack's amount or currency differed — check it), or `invoiced` (placed before payments) |
 | `reference` | text, unique | the Paystack transaction reference, `saam-<env>-<uuid>`; null on `invoiced` orders |
 | `paystack_id` | bigint | Paystack's transaction id |
@@ -313,7 +313,11 @@ their part (`_shared/sale.ts`): the works and prices, the buyer's delivery
 choice — the name and address to courier to, or the city they collect in —
 the buyer's email (replying reaches them) and the payout. Whichever of
 `payment` and `paystack-webhook` settles first claims `artists_notified_at`,
-so it is sent once. An artist with no login gets theirs sent to the gallery. **Split payments:** each artist on the order who has a Paystack
+so it is sent once. An artist with no login gets theirs sent to the gallery.
+The buyer is emailed a confirmation at the same time: what they bought from
+each artist, how each part reaches them (courier to their address, or self
+pickup in the artist's city, and what the artist does next), and the works,
+delivery and total. Replying to it reaches the gallery. **Split payments:** each artist on the order who has a Paystack
 subaccount (see `bank_accounts`) is sent their lines' total less SAAM's 10%
 commission, plus their delivery fee in full, as a flat share. Paystack's fee is borne by everyone in proportion
 to what they receive (`bearer_type: all-proportional`), and the rest settles to SAAM. A work whose

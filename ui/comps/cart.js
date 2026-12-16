@@ -209,8 +209,9 @@ var DONE = {
     placed:     '<p class="cart__done">Thank you. Your order is with the gallery.</p>' +
                 '<p class="cart__note">This is the offline demo: nothing was charged or sent.</p>',
     paid:       '<p class="cart__done">Thank you. Your payment has been received.</p>' +
-                '<p class="cart__note">Paystack emails your receipt. The artist emails you about delivery: ' +
-                'the tracking details once a work is sent, or a time to collect it.</p>',
+                '<p class="cart__note">We have emailed you a confirmation with the delivery details, and ' +
+                'Paystack emails your receipt. The artist emails you about delivery: the tracking details ' +
+                'once a work is sent, or a time to collect it.</p>',
     processing: '<p class="cart__done">Thank you. Your payment is still being processed.</p>' +
                 '<p class="cart__note">Paystack emails your receipt once it clears. The artist then ' +
                 'emails you about delivery or collection.</p>',
