@@ -54,7 +54,8 @@ the artist's own login (401 otherwise).
    [Artists joining](#artists-joining-apply-approve-invite)). `014` lets the
    gallery invite an artist without an application (`invited`). `015` adds
    delivery options to `artists` (`courier`, `courier_price`, `pickup`,
-   `pickup_price`, public) and `delivery` / `delivery_total` to `orders`.
+   `pickup_price`, public) and `delivery` / `delivery_total` to `orders`. `016`
+   adds `orders.artists_notified_at`, for the sale emails.
 2. **Functions.** Deploy each with JWT verification off:
 
    ```bash
