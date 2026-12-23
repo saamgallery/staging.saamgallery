@@ -355,9 +355,14 @@ input, textarea, button { font-family: inherit; }
     align-items: center;
     justify-content: center;
     padding: 48px;
+    overflow: auto;
 }
 .overlay--dark { background: rgba(17, 17, 16, .22); z-index: 80; display: flex; justify-content: flex-end; }
-.overlay--center { align-items: center; justify-content: center; padding: 32px; z-index: 90; }
+.overlay--center { align-items: center; justify-content: center; padding: 32px; z-index: 90; overflow: auto; }
+
+/* margin: auto centres an overlay's box while it fits; when it is taller
+   than the screen it starts at the top, where scrolling can reach it. */
+.lightbox, .enquiry { margin: auto; }
 
 .lightbox {
     display: grid;
@@ -633,7 +638,7 @@ input, textarea, button { font-family: inherit; }
     .site-footer__brand { grid-column: 1 / -1; }
     .hero { padding: 64px var(--gutter) 48px; }
     .join__inner { padding: 72px var(--gutter); }
-    .overlay--light { padding: 24px; overflow: auto; }
+    .overlay--light { padding: 24px; }
     .list__row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .list__actions { justify-content: flex-start; flex-wrap: wrap; }
     .form__pair { grid-template-columns: minmax(0, 1fr); }
