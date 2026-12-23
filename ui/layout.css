@@ -639,6 +639,10 @@ input, textarea, button { font-family: inherit; }
     .hero { padding: 64px var(--gutter) 48px; }
     .join__inner { padding: 72px var(--gutter); }
     .overlay--light { padding: 24px; }
+    /* one column: the frame takes the picture's own shape, up to the height
+       the lightbox gives it (which a work without a picture keeps) */
+    .lightbox .frame:has(.frame__slot--image) { height: auto !important; }
+    .lightbox .frame__slot--image img { height: auto; max-height: calc(min(64vh, 560px) - 24px); }
     .list__row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .list__actions { justify-content: flex-start; flex-wrap: wrap; }
     .form__pair { grid-template-columns: minmax(0, 1fr); }
