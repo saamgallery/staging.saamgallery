@@ -133,6 +133,11 @@ async function recordChange(
         (after.paystack_account_name ? `, name on the account: ${after.paystack_account_name}` : ""),
       `Saved: ${new Date().toISOString()}, ${signedIn ? "signed in" : "staging, no login"}`,
       "",
+      ...(connected ? [
+        "To do: confirm these details with the artist, then verify the account in the Paystack dashboard " +
+          "(Subaccounts). Paystack holds the first payout to a new or changed account until you do.",
+        "",
+      ] : []),
       "If the artist didn't make this change, deactivate their subaccount in the Paystack dashboard " +
         "(Subaccounts) and contact them before their next sale settles.",
     ].join("\n"));
