@@ -350,7 +350,13 @@ SELECT c.changed_at, a.name, c.old_bank, c.old_last4, c.new_bank, c.new_last4,
   which the studio doesn't ask for. What Paystack checks on its own when it makes a
   subaccount shows in `paystack_verified` / `paystack_account_name`.
 - **When artists are paid.** Paystack settles a subaccount on its own settlement
-  schedule (usually the next working day), and the terms say so: an artist
+  schedule: for rand, the second working day after the sale. It holds the first
+  payout to a new or changed subaccount until someone verifies it in the Paystack
+  dashboard (Subaccounts), then pays it the next day
+  ([Paystack's help page](https://support.paystack.com/en/articles/2125314)). The
+  gallery's payout account email is the reminder to verify; `paystack_verified`
+  is only what Paystack said at creation, and isn't refreshed. The terms and the
+  studio give artists the same timing. An artist
   whose sale is cancelled or refunded repays their share, or SAAM deducts it
   from later sales.
 

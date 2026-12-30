@@ -11,7 +11,7 @@
    the buyer's side: keep the two in step. */
 
 var ARTIST_TERMS_VERSION = "2026-12-16";
-var ARTIST_TERMS_UPDATED = "16 December 2026";
+var ARTIST_TERMS_UPDATED = "30 December 2026";
 
 var ARTIST_TERMS = [
     ["About this agreement", [
@@ -68,10 +68,11 @@ var ARTIST_TERMS = [
         "between you and SAAM in proportion to what each receives. Your share is therefore 90% of the price " +
         "of your works, plus your delivery price, less your part of the fee.",
         "Your share is split from the payment when the buyer pays and Paystack settles it directly into " +
-        "your payout bank account on its settlement schedule (usually the next working day). Your works " +
-        "can be bought only once your payout account is connected. Because you are paid before the work " +
-        "is delivered, you agree to repay your share of any sale that is later cancelled or refunded, as " +
-        "set out below.",
+        "your payout bank account on its settlement schedule (usually the second working day after the " +
+        "sale). Paystack holds the first payout to a new or changed account until SAAM has verified the " +
+        "account, and usually pays it the day after that. Your works can be bought only once your payout " +
+        "account is connected. Because you may be paid before the work is delivered, you agree to repay " +
+        "your share of any sale that is later cancelled or refunded, as set out below.",
         "We may change our fees, or the time at which payouts are made (for example, to pay you once the " +
         "work has been delivered), with 30 days’ notice by email. You are responsible for your own income " +
         "tax and, where it applies, VAT."

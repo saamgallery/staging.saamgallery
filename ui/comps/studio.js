@@ -320,7 +320,8 @@ function payoutStatus(bank) {
     }
     return '<p class="studio__hint">Connected: Paystack pays your share of each sale into this account' +
            (bank.verified ? ', and has verified it' + (bank.paystack_name ? ' in the name of ' + esc(bank.paystack_name) : '') : '') +
-           '.</p>';
+           '. Payouts usually arrive on the second working day after the sale. The first payout to a new or ' +
+           'changed account waits until SAAM has verified the account.</p>';
 }
 
 /* The nudity review's state, where it keeps a work off the wall. */
