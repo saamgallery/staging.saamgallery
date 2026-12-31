@@ -123,7 +123,7 @@ function adminList(state) {
            '<div class="admin__tabs">' +
                ADMIN_TABS.map(function (t) {
                    return '<span class="admin__tab' + (state.tab === t[0] ? ' admin__tab--on' : '') +
-                          '" onclick="admin.tab = \'' + t[0] + '\'>' +
+                          '" onclick="admin.tab = \'' + t[0] + '\'">' +
                           t[1] + ' <span class="admin__count">' + count(t[0]) + '</span></span>';
                }).join("") +
            '</div>' +
