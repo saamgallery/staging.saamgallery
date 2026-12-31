@@ -30,7 +30,8 @@ an allowed origin — Live Server on `:5500` works; see `supabase/README.md`).
 | Back end | none — `//online` code stripped | Supabase | Supabase |
 | Data | `localStorage`, seeded from `ui/demo.js` | the database (env `0`); `localStorage` is a cache | the database (env `1`) |
 | Studio | staging-only artist picker, no login | staging-only artist picker, no login | artist signs in; own profile only |
-| Search engines | — | `noindex` meta + `robots.txt` `Disallow: /` | indexable, `robots.txt` `Allow: /` |
+| Search engines | — | `noindex` everywhere + `robots.txt` `Disallow: /` | indexable, `robots.txt` `Allow: /`, `sitemap.xml` |
+| Route pages | — | `make/pages.js`: one HTML file per info page, artist and work | same, plus `sitemap.xml` |
 
 `prd` deletes every line ending `//staging`, which is what turns the picker off.
 
