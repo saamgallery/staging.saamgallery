@@ -329,7 +329,9 @@ function priceLabel(work) {
 
 var BASE = new URL(document.baseURI).pathname;
 var ROUTING = location.protocol !== "file:";
-var SITE_TITLE = document.title;
+/* The home title, from its own tag: the built pages for artists and
+   works each carry their own <title>, so document.title isn't it. */
+var SITE_TITLE = (document.querySelector('meta[name="home-title"]') || {}).content || document.title;
 var applyingRoute = false;
 
 function slugify(text) {

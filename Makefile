@@ -24,7 +24,7 @@ JS_MAP    := make/js.map
 STG_MAP   := $(BUILD_DIR)/js.stg.map
 COMPS     := $(wildcard ui/comps/*.js)
 IMGS      := $(wildcard ui/img/*)
-DEPS      := $(SRC) ui/layout.css ui/layout.js ui/reactivity.js ui/demo.js $(COMPS) $(MAP) $(JS_MAP)
+DEPS      := $(SRC) make/pages.js ui/layout.css ui/layout.js ui/reactivity.js ui/demo.js $(COMPS) $(MAP) $(JS_MAP)
 
 # Where each build is served from — written into <base href>, which is
 # what the router and every relative URL resolve against. dev assumes
@@ -43,7 +43,12 @@ prd: DOMAIN := saam.gallery
 
 # The page is also published as 404.html: GitHub Pages serves that for
 # any path it has no file for, so /<artist>/<work> loads the site and
-# the router opens the right view.
+# the router opens the right view. Online builds then run
+# make/pages.js, which writes a real copy of the page for every public
+# route (info pages, artists, works) with its own title, description,
+# canonical link and JSON-LD, so search engines get 200 instead of 404.
+# A work added after the build falls back to 404.html until the next
+# build. prd also writes sitemap.xml. Needs node (on every runner).
 define finish_html
 	@sed -i 's#{{base}}#$(BASE)#' $(BUILD_DIR)/index.html
 	@cp $(BUILD_DIR)/index.html $(BUILD_DIR)/404.html
@@ -58,6 +63,7 @@ all: dev
 
 ## dev — offline single-file build, seeded from ui/demo.js
 dev: $(DEPS)
+	@rm -rf $(BUILD_DIR)   # start clean: no pages left over from another build
 	@mkdir -p $(BUILD_DIR)/img
 	$(call compose,ui/layout.js,$(JS_MAP),$(BUILD_DIR)/index.js)
 	@sed -i '/\/\/online-start/,/\/\/online-end/d; /\/\/online$$/d' $(BUILD_DIR)/index.js
@@ -69,6 +75,7 @@ dev: $(DEPS)
 
 ## stg — online build against Supabase, for the staging site
 stg: $(DEPS)
+	@rm -rf $(BUILD_DIR)   # start clean: no pages left over from another build
 	@mkdir -p $(BUILD_DIR)/img
 	@grep -v 'demo-js' $(JS_MAP) > $(STG_MAP)
 	$(call compose,ui/layout.js,$(STG_MAP),$(BUILD_DIR)/index.js)
@@ -76,7 +83,8 @@ stg: $(DEPS)
 	@sed -i 's/^\(var DB_ENV *= *\)1;/\10;/' $(BUILD_DIR)/index.js
 	$(call compose,$(SRC),$(MAP),$(BUILD_DIR)/index.html)
 	$(finish_html)
-	@sed -i 's#<meta name="robots" content="[^"]*">#<meta name="robots" content="noindex, nofollow">#' $(BUILD_DIR)/index.html $(BUILD_DIR)/404.html
+	@node make/pages.js $(BUILD_DIR) https://$(DOMAIN) 0
+	@find $(BUILD_DIR) -name '*.html' -exec sed -i 's#<meta name="robots" content="[^"]*">#<meta name="robots" content="noindex, nofollow">#' {} +
 	@printf 'User-agent: *\nDisallow: /\n' > $(BUILD_DIR)/robots.txt
 	@cp $(IMGS) $(BUILD_DIR)/img/
 	@echo "$(DOMAIN)" > $(BUILD_DIR)/CNAME
@@ -84,6 +92,7 @@ stg: $(DEPS)
 
 ## prd — online build for production: sign-in only, no picker
 prd: $(DEPS)
+	@rm -rf $(BUILD_DIR)   # start clean: no pages left over from another build
 	@mkdir -p $(BUILD_DIR)/img
 	@grep -v 'demo-js' $(JS_MAP) > $(STG_MAP)
 	$(call compose,ui/layout.js,$(STG_MAP),$(BUILD_DIR)/index.js)
@@ -91,7 +100,8 @@ prd: $(DEPS)
 	@sed -i '/\/\/staging$$/d' $(BUILD_DIR)/index.js
 	$(call compose,$(SRC),$(MAP),$(BUILD_DIR)/index.html)
 	$(finish_html)
-	@printf 'User-agent: *\nAllow: /\n' > $(BUILD_DIR)/robots.txt
+	@node make/pages.js $(BUILD_DIR) https://$(DOMAIN) 1 --sitemap
+	@printf 'User-agent: *\nAllow: /\n\nSitemap: https://$(DOMAIN)/sitemap.xml\n' > $(BUILD_DIR)/robots.txt
 	@cp $(IMGS) $(BUILD_DIR)/img/
 	@echo "$(DOMAIN)" > $(BUILD_DIR)/CNAME
 	@echo "prd: online build (env=1) → $(BUILD_DIR)/index.html"
